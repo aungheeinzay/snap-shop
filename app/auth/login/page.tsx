@@ -6,7 +6,7 @@ import {z} from "zod"
 import { loginSchema } from '@/types/login-schema'
 import {zodResolver} from "@hookform/resolvers/zod"
 import { Form,FormField,
-  FormItem,FormLabel,
+  FormItem,
   FormControl,FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'

@@ -6,7 +6,6 @@ import { actionClient } from "./safe-action";
 export const login = actionClient
   .inputSchema(loginSchema)
   .action(async ({ parsedInput: { email, password } }) => {
-    console.log("login",email,password);
     
       return {
         success:{email,password},

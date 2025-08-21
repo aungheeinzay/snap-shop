@@ -6,6 +6,7 @@ import { db } from "..";
 import { eq } from "drizzle-orm";
 import { users } from "../schema";
 import { generateToken } from "./token";
+import { sendEmail } from "./email";
 
 
 
@@ -14,12 +15,12 @@ export const register = actionClient
   .action(async ({ parsedInput: { name,email, password } }) => {
     console.log("register",name,email,password);
     const hashPassword = await bcrypt.hash(password,10)
-    console.log(hashPassword);
     
     const exitingUser =await db.query.users.findFirst({where:eq(users.email,email)})
     if(exitingUser){
       if(!exitingUser.emailVerified){
         const verificationToken =await generateToken(email)
+        await sendEmail(email,verificationToken[0].token,name)
         return {message:"email verification resent"}
       }
       return {message:"email already exit"}
@@ -30,7 +31,6 @@ export const register = actionClient
       password:hashPassword
     })
     const verificationToken =await generateToken(email)
-    console.log(verificationToken);
-    
+    await sendEmail(email,verificationToken[0].token,name)
     return {message:"email verification sent"}
   });
